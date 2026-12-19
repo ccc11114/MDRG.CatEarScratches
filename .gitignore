@@ -1,0 +1,8 @@
+# Only the mod itself is public. Everything else in this folder stays local.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/plugin/
+/plugin/bin/
+/plugin/obj/

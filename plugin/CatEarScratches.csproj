@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>CatEarScratches</AssemblyName>
+    <RootNamespace>CatEarScratches</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- The game folder. This project expects to be in <game>\mods\CatEarScratches\plugin. -->
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\</GameDir>
+    <BepInExDir>$(GameDir)BepInEx\</BepInExDir>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="purr.wav" LogicalName="purr.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(BepInExDir)core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepInExDir)core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(BepInExDir)core\0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInExDir)core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInExDir)core\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(BepInExDir)interop\*.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CopyToPlugins" AfterTargets="Build" Condition="Exists('$(BepInExDir)plugins')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)plugins" />
+  </Target>
+</Project>
