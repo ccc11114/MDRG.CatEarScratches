@@ -6,9 +6,9 @@ It's made for My Dystopian Robot Girlfriend 0.97.12, Windows PC version. It won'
 
 **How to use it**
 
-Put cat ears on her and open the interaction screen. Hold the left mouse button on an ear and move the mouse a bit. She starts purring after about 3 seconds, so don't let go too early.
+Put cat ears on your bot and interact with your bot. Now you are able to scratch your bot's cat ears. After 3 seconds (Can be changed in a config file) seconds your bot will start purring and pushing its head into your hand.
 
-Hypercamo cat ears and cuddling should work too, but I mostly tested it with the normal ears on the interaction screen.
+When cuddling (sleeping with the bot), only her left ear works.
 
 **How to install it**
 
