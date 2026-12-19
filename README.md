@@ -6,7 +6,7 @@ It's made for My Dystopian Robot Girlfriend 0.97.12, Windows PC version. It won'
 
 **How to use it**
 
-Put cat ears on your bot and interact with your bot. Now you are able to scratch your bot's cat ears. After 3 seconds (Can be changed in a config file) seconds your bot will start purring and pushing its head into your hand.
+Put cat ears on your bot and interact with your bot. Now you are able to scratch your bot's cat ears. After 3 seconds (Can be changed in a config file) your bot will start purring and pushing its head into your hand.
 
 When cuddling (sleeping with the bot), only her left ear works.
 
