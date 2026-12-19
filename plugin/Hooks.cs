@@ -16,13 +16,13 @@ internal static class Hooks
     private static EarScratching _active;   // exists only while a scene with head pats is open
 
     [HarmonyPostfix, HarmonyPatch(typeof(NewInteractBrainState), nameof(NewInteractBrainState.EnterState))]
-    private static void InteractEnter(NewInteractBrainState __instance) => Start(__instance.Controller, __instance._headpatInteractable);
+    private static void InteractEnter(NewInteractBrainState __instance) => Start(__instance.Controller, __instance._headpatInteractable, cuddling: false);
 
     [HarmonyPrefix, HarmonyPatch(typeof(NewInteractBrainState), nameof(NewInteractBrainState.ExitState))]
     private static void InteractExit(NewInteractBrainState __instance) => Stop(__instance.Controller);
 
     [HarmonyPostfix, HarmonyPatch(typeof(CuddleBrainState), nameof(CuddleBrainState.EnterState))]
-    private static void CuddleEnter(CuddleBrainState __instance) => Start(__instance.Controller, __instance._headpatInteractable);
+    private static void CuddleEnter(CuddleBrainState __instance) => Start(__instance.Controller, __instance._headpatInteractable, cuddling: true);
 
     [HarmonyPrefix, HarmonyPatch(typeof(CuddleBrainState), nameof(CuddleBrainState.ExitState))]
     private static void CuddleExit(CuddleBrainState __instance) => Stop(__instance.Controller);
@@ -59,13 +59,13 @@ internal static class Hooks
     [HarmonyPostfix, HarmonyPatch(typeof(CubismRenderController), nameof(CubismRenderController.OnLateUpdate))]
     private static void AfterRenderUpdate(CubismRenderController __instance) => Run(s => s.Paint(__instance));
 
-    private static void Start(Live2DInteractionController controller, Headpat headpat)
+    private static void Start(Live2DInteractionController controller, Headpat headpat, bool cuddling)
     {
         Run(s => s.Stop());
         _active = null;
         try
         {
-            _active = new EarScratching(controller, headpat);
+            _active = new EarScratching(controller, headpat, cuddling);
         }
         catch (Exception e)
         {

@@ -1,4 +1,4 @@
-**Cat Ear Scratches 1.0.0**
+**Cat Ear Scratches 1.0.1**
 
 I made this small thing that lets you scratch your bot's cat ears. She smiles, purrs, rubs her head against your hand and closes her eyes now and then.
 

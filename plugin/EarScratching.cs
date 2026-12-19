@@ -22,9 +22,11 @@ internal sealed class EarScratching
 {
     private readonly Live2DInteractionController _bot;
     private readonly Headpat _headpat;
+    private readonly bool _cuddling;
     private readonly CubismRenderController _render;
     private readonly CubismPhysicsController _physics;
-    private readonly Live2DInteractable _leftEar, _rightEar;
+    private readonly Live2DInteractable _leftEar;
+    private readonly Live2DInteractable _rightEar;      // null while cuddling
 
     private readonly Shape[] _hand;
     private readonly Shape _leftFront, _rightFront;
@@ -60,10 +62,11 @@ internal sealed class EarScratching
     private bool _eyesClosed;
     private float _eyesTimer, _eyesShut;
 
-    public EarScratching(Live2DInteractionController bot, Headpat headpat)
+    public EarScratching(Live2DInteractionController bot, Headpat headpat, bool cuddling)
     {
         _bot = bot;
         _headpat = headpat;
+        _cuddling = cuddling;
         _render = bot.Model.GetComponent<CubismRenderController>();
         _physics = bot.Model.GetComponent<CubismPhysicsController>();
 
@@ -87,7 +90,9 @@ internal sealed class EarScratching
         _headZ = new ParamDriver(bot.ParamHeadZ);
 
         _leftEar = AddEar(1, bot.Part_CatearFrontL);
-        _rightEar = AddEar(-1, bot.Part_CatearFrontR);
+
+        // In bed this ear is behind the pillow, but the hand is drawn in front of it.
+        if (!cuddling) _rightEar = AddEar(-1, bot.Part_CatearFrontR);
     }
 
     public bool Uses(Live2DController controller) => controller.Pointer == _bot.Pointer;
@@ -95,7 +100,7 @@ internal sealed class EarScratching
     public void Stop()
     {
         _bot.RemoveInteractable(_leftEar.Cast<ILive2DInteractableHoverable>());
-        _bot.RemoveInteractable(_rightEar.Cast<ILive2DInteractableHoverable>());
+        if (_rightEar != null) _bot.RemoveInteractable(_rightEar.Cast<ILive2DInteractableHoverable>());
         if (_handOn != 0 || _handHidden)
         {
             MoveHandTo(0);
@@ -202,7 +207,7 @@ internal sealed class EarScratching
 
         bool onEar = false;
         for (int i = 0; i < hits.Count; i++)
-            onEar |= Hit(hits[i], _bot.Part_CatearFrontL) || Hit(hits[i], _bot.Part_CatearFrontR);
+            onEar |= Hit(hits[i], _bot.Part_CatearFrontL) || (_rightEar != null && Hit(hits[i], _bot.Part_CatearFrontR));
 
         float middle = _bot.HitAreaHeadpat.MeshRenderer.bounds.center.y;
         for (int i = hits.Count - 1; i >= 0; i--)
@@ -323,13 +328,15 @@ internal sealed class EarScratching
             return;
         }
 
-        _circle += dt * Mathf.PI * 2f * Plugin.HeadSpeed.Value;
-        float size = Plugin.HeadCircle.Value * (0.4f + 0.6f * _activity);
+        // In bed she turns, tilts and circles the other way, half as far and half as fast.
+        float scale = _cuddling ? -0.5f : 1f;
+        _circle += scale * dt * Mathf.PI * 2f * Plugin.HeadSpeed.Value;
+        float size = Mathf.Abs(scale) * Plugin.HeadCircle.Value * (0.4f + 0.6f * _activity);
         float sideways = -Mathf.Cos(_circle) * size, upDown = Mathf.Sin(_circle) * size;
         var target = new Vector3(
-            _leanSide * (Plugin.HeadTurn.Value + sideways),
+            _leanSide * (scale * Plugin.HeadTurn.Value + sideways),
             Plugin.HeadUp.Value + upDown,
-            -_leanSide * (Plugin.HeadTilt.Value + sideways));
+            -_leanSide * (scale * Plugin.HeadTilt.Value + sideways));
         _headPose = Vector3.SmoothDamp(_headPose, target, ref _headSpeed, 0.15f, Mathf.Infinity, dt);
 
         float w = Mathf.SmoothStep(0f, 1f, _lean);
