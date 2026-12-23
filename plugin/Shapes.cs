@@ -50,7 +50,7 @@ internal sealed class Shape
     private float _gameOpacity;
     private float? _ourOpacity;
 
-    public Shape(Live2DController.Part part) => _renderer = part.CubismRenderer;
+    public Shape(Live2DController.Live2DControllerPart part) => _renderer = part.CubismRenderer;
 
     public IntPtr Id => _renderer.Pointer;
 

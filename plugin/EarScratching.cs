@@ -126,7 +126,7 @@ internal sealed class EarScratching
     // ---------------------------------------------------------------- mouse
 
     // Makes an ear clickable. Everything is passed on to the game's head pat, so her mood and reactions stay the game's own.
-    private Live2DInteractable AddEar(int side, Live2DController.Part part)
+    private Live2DInteractable AddEar(int side, Live2DController.Live2DControllerPart part)
     {
         var locale = LocalizationSettings.SelectedLocale;
         bool russian = locale != null && locale.Identifier.Code.StartsWith("ru");
@@ -166,9 +166,9 @@ internal sealed class EarScratching
             }),
         };
 
-        var parts = new Il2CppSystem.Collections.Generic.List<Live2DController.Part>();
+        var parts = new Il2CppSystem.Collections.Generic.List<Live2DController.Live2DControllerPart>();
         parts.Add(part);
-        _bot.AddInteractable(parts.Cast<Il2CppSystem.Collections.Generic.IEnumerable<Live2DController.Part>>(), ear, CubismRaycastablePrecision.BoundingBox, 0);
+        _bot.AddInteractable(parts.Cast<Il2CppSystem.Collections.Generic.IEnumerable<Live2DController.Live2DControllerPart>>(), ear, CubismRaycastablePrecision.BoundingBox, 0);
         return ear;
     }
 
@@ -185,7 +185,7 @@ internal sealed class EarScratching
     private bool EarsVisible() =>
         IsVisible(_bot.Part_CatearFrontL) || IsVisible(_bot.Part_CatearFrontR) || IsVisible(_bot.Part_CatearMidL) || IsVisible(_bot.Part_CatearMidR);
 
-    private static bool IsVisible(Live2DController.Part part) =>
+    private static bool IsVisible(Live2DController.Live2DControllerPart part) =>
         part.GameObject.activeInHierarchy && part.MeshRenderer.enabled && part.CubismRenderer.Opacity > 0.01f;
 
     public void BeforeRaycast(CubismModel model)
@@ -218,7 +218,7 @@ internal sealed class EarScratching
         }
     }
 
-    private static bool Hit(CubismRaycastHit hit, Live2DController.Part part) => hit.Drawable.gameObject.Pointer == part.GameObject.Pointer;
+    private static bool Hit(CubismRaycastHit hit, Live2DController.Live2DControllerPart part) => hit.Drawable.gameObject.Pointer == part.GameObject.Pointer;
 
     // ---------------------------------------------------------------- every frame
 

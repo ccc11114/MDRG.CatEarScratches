@@ -7,7 +7,7 @@ using HarmonyLib;
 namespace CatEarScratches;
 
 // Entry point: BepInEx creates this class when the game starts and calls Load().
-[BepInPlugin("mdrg.catearscratches", "Cat Ear Scratches", "1.0.1")]
+[BepInPlugin("mdrg.catearscratches", "Cat Ear Scratches", "1.0.2")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;

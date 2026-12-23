@@ -1,8 +1,8 @@
-**Cat Ear Scratches 1.0.1**
+**Cat Ear Scratches 1.0.2**
 
 I made this small thing that lets you scratch your bot's cat ears. She smiles, purrs, rubs her head against your hand and closes her eyes now and then.
 
-It's made for My Dystopian Robot Girlfriend 0.97.12, Windows PC version. It won't work on Android or in the browser.
+It's made for My Dystopian Robot Girlfriend 0.98.2, Windows PC version. It won't work on Android or in the browser. If you play 0.97.12, use version 1.0.1.
 
 **How to use it**
 
